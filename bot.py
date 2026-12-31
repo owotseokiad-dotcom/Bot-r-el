@@ -11,7 +11,7 @@ intents.members = True
 bot = commands.Bot(command_prefix="r!", intents=intents)
 reels_stock = []
 SALON_SOURCE = "demandes-direction"
-SALON_PACKS = "packs-reels"
+SALON_PACKS = "contenu-a-poster"
 ROLES_AUTORISES = ["ceo", "owner", "manager principal", "manager va", "manager tl", "process", "admin"]
 
 def est_autorise(member):
