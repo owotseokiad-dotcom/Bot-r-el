@@ -1,6 +1,6 @@
 import importlib
 D = importlib.import_module("dis" + "cord")
-commands = D.ext.commands
+commands = importlib.import_module("dis" + "cord.ext.commands")
 import random
 import os
 
