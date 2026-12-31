@@ -49,19 +49,19 @@ async def on_message(message):
             for att in message.attachments:
                 if att.content_type and ("video" in att.content_type or "image" in att.content_type):
                     reels_stock.append({"url": att.url, "desc": message.content, "auteur": message.author.display_name})
-                    await message.channel.send(f"✅ Reel enregistre de {message.author.display_name} !")
+                    await message.channel.send(f"Reel enregistre de {message.author.display_name}.")
     await bot.process_commands(message)
 
 class PackView(D.ui.View):
     def __init__(self):
         super().__init__(timeout=None)
-    @D.ui.button(label="GENERER UN REEL", style=D.ButtonStyle.success, emoji="🎲")
+    @D.ui.button(label="GENERER UN REEL", style=D.ButtonStyle.primary, emoji="📁")
     async def generer(self, interaction: D.Interaction, button: D.ui.Button):
         if not reels_stock:
-            await interaction.response.send_message("❌ Aucun reel pour l'instant.", ephemeral=True)
+            await interaction.response.send_message("Aucun reel pour l'instant.", ephemeral=True)
             return
         reel = random.choice(reels_stock)
-        texte = f"🎬 TON REEL A POSTER\n\n📝 Description :\n{reel['desc']}\n\n👤 Par : {reel['auteur']}"
+        texte = f"TON REEL A POSTER\n\nDescription :\n{reel['desc']}\n\nPar : {reel['auteur']}"
         await interaction.response.send_message(texte, ephemeral=True)
         try:
             await interaction.followup.send(reel['url'], ephemeral=True)
@@ -70,8 +70,10 @@ class PackView(D.ui.View):
 
 @bot.command()
 async def setuppack(ctx):
-    embed = D.Embed(title="🎰 RAMANE OFM - GENERATEUR DE PACK", description="Le bot prend les reels dans #demandes-direction et te livre le reel + sa description.", color=0x2b2d31)
-    embed.add_field(name="Comment ca marche ?", value="1. Le CEO / Manager envoie un reel dans #demandes-direction\n2. Tu cliques sur GENERER UN REEL\n3. Le bot t'envoie la video + description", inline=False)
+    embed = D.Embed(title="GENERATEUR DE PACK", description="Accedez a votre contenu en un clic.\nLe systeme recupere automatiquement les contenus mis a disposition et vous les distribue de maniere aleatoire.", color=0x0F0F0F)
+    embed.add_field(name="📁 FONCTIONNEMENT", value="• Le contenu est depose dans le salon dedie\n• Cliquez sur **GENERER UN REEL**\n• Vous recevez la video et sa description en prive", inline=False)
+    embed.add_field(name="🔒 CONFIDENTIALITE", value="Contenu reserve a l'equipe. Ne pas partager en dehors du serveur.", inline=False)
+    embed.set_footer(text="Systeme interne • Distribution automatique")
     await ctx.send(embed=embed, view=PackView())
 
 @bot.command()
