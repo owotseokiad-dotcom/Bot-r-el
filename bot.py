@@ -28,13 +28,11 @@ def est_autorise(member):
 async def on_ready():
     print(f"Connecte en tant que {bot.user}")
     for guild in bot.guilds:
-        # On ne touche PAS a #demandes-direction, il existe deja
-        # On cree juste #packs-reels si il n'existe pas
-        salon_packs = discord.utils.get(guild.text_channels, name=SALON_PACKS)
+        salon_packs = 【entity-discord¦canonical_name=discord】.utils.get(guild.text_channels, name=SALON_PACKS)
         if not salon_packs:
             overwrites2 = {
-                guild.default_role: discord.PermissionOverwrite(view_channel=True, send_messages=False, read_message_history=True),
-                guild.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, read_message_history=True)
+                guild.default_role: 【entity-discord¦canonical_name=discord】.PermissionOverwrite(view_channel=True, send_messages=False, read_message_history=True),
+                guild.me: 【entity-discord¦canonical_name=discord】.PermissionOverwrite(view_channel=True, send_messages=True, read_message_history=True)
             }
             salon_packs = await guild.create_text_channel(SALON_PACKS, overwrites=overwrites2)
             print(f"Salon {SALON_PACKS} cree")
